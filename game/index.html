@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ORBIT</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.min.js" } }
+    </script>
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+
+    <div id="hud" hidden>
+      <div id="crosshair" aria-hidden="true"></div>
+
+      <div id="stats">
+        <div class="stat">
+          <span class="stat-key">face</span>
+          <span id="face-label" class="stat-val">TOP</span>
+        </div>
+        <div class="stat">
+          <span class="stat-key">faces</span>
+          <span id="face-count" class="stat-val">1/6</span>
+        </div>
+        <div class="stat">
+          <span class="stat-key">shards</span>
+          <span id="shard-pips" class="pips"></span>
+          <span id="shard-count" class="stat-val">0/6</span>
+        </div>
+        <div id="oxygen">
+          <div class="o2-head">
+            <span class="stat-key">oxygen</span>
+            <span id="oxygen-pct" class="stat-val">100%</span>
+          </div>
+          <div class="o2-bar"><i id="oxygen-fill"></i></div>
+        </div>
+        <div id="block-label" class="muted">mined 0 · placed 0</div>
+      </div>
+
+      <div id="hotbar"></div>
+      <div id="hint">WASD walk · Space jump · LMB mine · RMB place · 1–6 select</div>
+    </div>
+
+    <section id="title" class="screen">
+      <div class="card">
+        <p class="kicker">a small cube planet</p>
+        <h1>ORBIT</h1>
+        <p class="lede">Six faces. One little world. Gravity points inward, so every horizon is the next face curving up overhead.</p>
+        <p class="goal">Recover the six star shards — one hidden on each face — and light the beacon.</p>
+        <button id="play-button" type="button">Click to land</button>
+        <ul class="controls">
+          <li><b>WASD</b> walk</li>
+          <li><b>Mouse</b> look</li>
+          <li><b>Space</b> jump</li>
+          <li><b>LMB</b> mine</li>
+          <li><b>RMB</b> place</li>
+          <li><b>1–6</b> block</li>
+        </ul>
+        <p class="footnote" id="seed-line">seed 7</p>
+      </div>
+    </section>
+
+    <section id="end" class="screen" hidden>
+      <div class="card">
+        <p class="kicker" id="end-kicker">the little planet keeps turning</p>
+        <h1 id="end-title">ORBIT</h1>
+        <p class="lede" id="end-summary">You mined 0 blocks and placed 0.</p>
+        <button id="end-button" type="button">Back to the surface</button>
+        <p class="footnote">seed 7 · six faces · one sky</p>
+      </div>
+    </section>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
